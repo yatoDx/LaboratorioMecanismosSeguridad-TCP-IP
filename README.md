@@ -40,7 +40,7 @@ cd parte2; python -m pytest -q; cd ..     # Parte II: 61 pruebas
 python scripts\cerrar_parte_i.py --verificar   # integridad: 242 archivos por copia, manifiesto OK
 cd parte2
 $env:LOC_DEV_SHOW_CODE="1"
-uvicorn app.main:create_app --factory --port 8000   # http://127.0.0.1:8000
+python -m uvicorn app.main:create_app --factory --port 8000   # http://127.0.0.1:8000
 ```
 
 **Linux / macOS:**
@@ -52,7 +52,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt -r parte2/requirements.txt
 bash ejecutar_pruebas.sh                  # 34 pruebas Parte I + 61 Parte II
 python3 scripts/cerrar_parte_i.py --verificar
-cd parte2 && LOC_DEV_SHOW_CODE=1 uvicorn app.main:create_app --factory --port 8000
+cd parte2 && LOC_DEV_SHOW_CODE=1 python -m uvicorn app.main:create_app --factory --port 8000
 ```
 
 Lo que **sí** requiere el laboratorio real (VMs, Wireshark en Windows): `verificar_laboratorio.*`, `vmctl.py` y las capturas de pantalla de las VMs.
