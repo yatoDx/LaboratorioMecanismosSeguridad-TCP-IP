@@ -40,7 +40,7 @@ from sklearn.metrics import confusion_matrix
 LAB = Path(__file__).resolve().parent.parent
 CASOS = LAB / "evidencia" / "casos"
 BASELINE = LAB / "evidencia" / "baseline-normal.pcapng"
-TSHARK = Path(r"C:\Program Files\Wireshark\tshark.exe")
+TSHARK = Path(__import__("os").environ.get("TSHARK") or shutil.which("tshark") or r"C:\Program Files\Wireshark\tshark.exe")
 WINDOW = 10.0
 SEED = 42
 ATTACKER = "192.168.50.100"

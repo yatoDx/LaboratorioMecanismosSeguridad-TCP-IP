@@ -25,7 +25,7 @@ Este repositorio contiene los scripts de configuración, plantillas de servicios
 
 ## 🔁 Reproducir en otro equipo (solo con el repositorio)
 
-No hacen falta las VMs ni VirtualBox: los analizadores, las pruebas y la Parte II corren con Python 3.11+.
+No hacen falta las VMs ni VirtualBox: los analizadores, las pruebas y la Parte II corren con Python 3.11+. Los analizadores de la Parte I (casos 1, 2, 4, 5, 6, 7 y 8) leen los PCAP con `tshark`, que viene con [Wireshark](https://www.wireshark.org/download.html): instálelo (en Windows queda en `C:\Program Files\Wireshark`) o indique su ruta con la variable de entorno `TSHARK`. Sin `tshark`, las pruebas de esos analizadores se omiten y los scripts avisan con un mensaje claro.
 
 **Windows (PowerShell):**
 

@@ -27,7 +27,11 @@ def campos(pcap, fields, filtro=None):
         cmd.extend(["-e", field])
     if filtro:
         cmd.extend(["-Y", filtro])
-    result = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    try:
+        result = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    except FileNotFoundError:
+        raise SystemExit("No se encontró tshark (viene con Wireshark: https://www.wireshark.org/download.html). "
+                         "Instálelo y reabra la terminal, o indique su ruta con la variable de entorno TSHARK.") from None
     if result.returncode:
         raise RuntimeError(f"tshark falló ({pcap}): {result.stderr.strip()}")
     rows = []
