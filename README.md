@@ -23,6 +23,24 @@ Este repositorio contiene los scripts de configuración, plantillas de servicios
 
 ---
 
+## 🔁 Reproducir en otro equipo (solo con el repositorio)
+
+No hacen falta las VMs ni VirtualBox: los analizadores, las pruebas y la Parte II corren con Python 3.11+.
+
+```bash
+git clone https://github.com/yatoDx/LaboratorioMecanismosSeguridad-TCP-IP
+cd LaboratorioMecanismosSeguridad-TCP-IP
+python3 -m venv .venv && source .venv/bin/activate      # En Windows: .venv\Scripts\activate
+pip install -r requirements.txt -r parte2/requirements.txt
+bash ejecutar_pruebas.sh                                 # 34 pruebas Parte I + 61 Parte II
+python3 scripts/cerrar_parte_i.py --verificar            # integridad: 242 archivos por copia, manifiesto OK
+cd parte2 && LOC_DEV_SHOW_CODE=1 uvicorn app.main:create_app --factory --port 8000   # http://127.0.0.1:8000
+```
+
+Lo que **sí** requiere el laboratorio real (VMs, Wireshark en Windows): `verificar_laboratorio.*`, `vmctl.py` y las capturas de pantalla de las VMs.
+
+---
+
 ## 📁 Estructura del Repositorio
 
 - **`config/`**: Archivos de configuración para las VMs (`netplan`, `dnsmasq`, `nftables`, `chrony`, `sysctl`).
