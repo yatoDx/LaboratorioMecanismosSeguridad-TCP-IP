@@ -253,7 +253,7 @@ function renderViewer(app) {
     if (map) { map.remove(); map = null; }
     map = L.map('map').setView([4.6097, -74.0817], 5);
     L.Icon.Default.imagePath = '/static/vendor/images/';
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap', referrerPolicy: 'origin' }).addTo(map);
     layers = L.layerGroup().addTo(map);
     let pick = null;
     map.on('click', (e) => { pickedZone = e.latlng; if (pick) pick.remove(); pick = L.circleMarker(e.latlng, { radius: 6, color: '#b3261e' }).addTo(map); });

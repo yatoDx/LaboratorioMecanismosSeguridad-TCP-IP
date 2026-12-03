@@ -17,7 +17,7 @@ Un localizador puede usarse contra alguien sin que lo sepa. Mitigaciones impleme
 Código de 6 dígitos con `secrets`, guardado solo como HMAC-SHA256; 5 intentos, vigencia 600 s, 3 códigos/10 min por teléfono y 20/h por IP. Tokens de sesión (`token_urlsafe(32)`) guardados como SHA-256; sesión de dispositivo 720 h, de observador 12 h; una sesión activa por dispositivo.
 
 ## Aplicación web
-CSP restrictiva, `nosniff`, `no-referrer`, `Permissions-Policy`, `Cache-Control: no-store` en `/api`; la interfaz no usa `innerHTML` (todo con `textContent`); Leaflet incluido localmente (sin CDN); errores de validación sin eco de la entrada.
+CSP restrictiva, `nosniff`, `no-referrer` (salvo los mosaicos del mapa, que envían solo el origen porque OpenStreetMap bloquea las peticiones sin Referer), `Permissions-Policy`, `Cache-Control: no-store` en `/api`; la interfaz no usa `innerHTML` (todo con `textContent`); Leaflet incluido localmente (sin CDN); errores de validación sin eco de la entrada.
 
 ## Límites honestos
 - Es una **aplicación web/PWA**, no una app nativa Android/iOS; el GPS en segundo plano y el ahorro de batería no se implementaron (un navegador no garantiza envíos con la pantalla bloqueada).
